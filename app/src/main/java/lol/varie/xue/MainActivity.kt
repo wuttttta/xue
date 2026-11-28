@@ -149,6 +149,19 @@ class MainActivity : Activity() {
                 "On: the quiz asks it as a question.", 13f, muted()
         ))
 
+        col.addView(heading("Selections"))
+        col.addView(Switch(this).apply {
+            text = "Copy what I select to the clipboard"
+            textSize = 16f
+            setTextColor(fg())
+            isChecked = prefs.getBoolean(Prefs.COPY, true)
+            setPadding(0, (4 * dp).toInt(), 0, (4 * dp).toInt())
+            setOnCheckedChangeListener { _, on -> prefs.edit().putBoolean(Prefs.COPY, on).apply() }
+        })
+        col.addView(text(
+            "A sentence dragged over in tap mode or Lens is copied as well as opened in the quiz.", 13f, muted()
+        ))
+
         col.addView(heading("Lens"))
         col.addView(text(
             "Like Google Lens on the screen: \"Lens\" in 学's notification, or the \"学 lens\" Quick Settings tile, " +

@@ -472,6 +472,13 @@ class XueService : AccessibilityService() {
 
     private fun openText(text: String) {
         lensShown(false)
+        // A selection (a drag in tap mode or Lens) also goes to the clipboard, unless turned off in settings.
+        if (prefs.getBoolean(Prefs.COPY, true)) {
+            part("copying the selection") {
+                getSystemService(android.content.ClipboardManager::class.java)
+                    ?.setPrimaryClip(android.content.ClipData.newPlainText("学", text))
+            }
+        }
         startActivity(
             Intent(this, PanelActivity::class.java)
                 .putExtra(PanelActivity.EXTRA_TEXT, text)

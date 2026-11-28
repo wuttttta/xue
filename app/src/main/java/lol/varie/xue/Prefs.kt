@@ -19,6 +19,8 @@ object Prefs {
     const val PANEL_HEIGHT = "panel_height"
     /** Highlight your characters by their age in your list instead of your level. */
     const val BY_AGE = "by_age"
+    /** Copy a selection (drag in tap mode or Lens) to the clipboard too (on by default). */
+    const val COPY = "copy"
     /** The floating 学 button for look mode (off by default; the Quick Settings tile does the same). */
     const val BUTTON = "button"
     /** Where the floating look button was left. */
