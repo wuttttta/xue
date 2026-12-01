@@ -30,6 +30,8 @@ object Mine {
     @Volatile var answered = 0; private set
     @Volatile var statsCode: String? = null; private set
     @Volatile var syncedAt = 0L; private set
+    /** Changes only when the list or results' content does (a sync that brought nothing new keeps it). */
+    @Volatile var dataKey = 0L; private set
     @Volatile var error: String? = null; private set
 
     /** A result line: right and wrong answers in all, and the last answers (1 right, 0 wrong, newest last). */
@@ -168,6 +170,7 @@ object Mine {
     }
 
     private fun parse(list: String?, stats: String?) {
+        dataKey = (list.orEmpty().hashCode().toLong() shl 32) xor (stats.orEmpty().hashCode().toLong() and 0xffffffffL)
         val map = HashMap<Int, Int>()
         val st = HashMap<String, Stat>()
         val own = HashMap<Int, Long>()

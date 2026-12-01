@@ -129,6 +129,8 @@ class XueService : AccessibilityService() {
         workerHandler.postDelayed(heartbeat, 1000)
         startWatchdog()
         requestScan()
+        // The quiz page, loaded in the background, so the first tap on a character finds it ready.
+        main.postDelayed({ part("preloading the quiz") { PanelWeb.prewarm(this) } }, 4000)
     }
 
     /**
